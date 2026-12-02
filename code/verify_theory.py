@@ -10,7 +10,7 @@ bw = 2 * np.pi / M
 ok_all = True
 
 
-def F(x, m):
+def F(x, m):                     # Dirichlet kernel D_M(x) of the paper
     x = np.asarray(x, float); s = np.sin(x / 2)
     return np.where(np.abs(s) < 1e-14, m, np.sin(m * x / 2) / np.where(np.abs(s) < 1e-14, 1, s))
 
@@ -50,12 +50,12 @@ for a in [1e-1, 1e-2, 1e-3]:
 report('Theorem 2 (MUSIC first order)', rel[-1] < 1e-2 and rel[-1] < rel[0],
        'max relative error at |alpha| = 1e-1, 1e-2, 1e-3: ' + ', '.join(f'{r:.1e}' for r in rel))
 
-# Corollary 1: worst-case constant c_M and its limit 2.617
+# Corollary 1: worst-case constant beta_M and its limit 2.617
 x = np.linspace(1e-4, 1.5 * 2 * np.pi / M, 200001)
 cM = 12 * np.max(np.abs(dF(x, M))) / (M ** 2 - 1)
 xL = np.linspace(1e-5, 1.5 * 2 * np.pi / 1024, 200001)
 cL = 12 * np.max(np.abs(dF(xL, 1024))) / (1024 ** 2 - 1)
-report('Corollary 1 (c_M)', abs(cM - 2.628) < 2e-3 and abs(cL - 2.617) < 2e-3, f'c_16 = {cM:.4f}, c_1024 = {cL:.4f}')
+report('Corollary 1 (beta_M)', abs(cM - 2.628) < 2e-3 and abs(cL - 2.617) < 2e-3, f'beta_16 = {cM:.4f}, beta_1024 = {cL:.4f}')
 
 # Proposition 1: incoherent spoofer, bias linear in rho (log-log slope 1) versus 1/2 for coherent
 rr = 10 ** (np.arange(-40, -19, 5) / 10)
@@ -64,7 +64,14 @@ bc = [abs(music(true_cov(M, w0, 10.0, coh(0.3, np.sqrt(r))), 1)[0] - w0) for r i
 si = np.polyfit(np.log(rr), np.log(bi), 1)[0]; sc = np.polyfit(np.log(rr), np.log(bc), 1)[0]
 report('Proposition 1 (incoherent slope)', abs(si - 1) < 0.02 and abs(sc - 0.5) < 0.02, f'slope incoherent = {si:.3f}, coherent = {sc:.3f}')
 
-# Theorem 4: swap converse -- the swapped scenario gives the identical covariance
+# Proposition 1: worst-case incoherent constant max_delta 12 M |D_M D_M'| / (M^2 (M^2 - 1)): 1.625 (M = 16), 1.62 (large M)
+xi = np.linspace(1e-4, 3 * 2 * np.pi / M, 200001)
+kM = np.max(12 * M * np.abs(F(xi, M) * dF(xi, M))) / (M ** 2 * (M ** 2 - 1))
+xiL = np.linspace(1e-5, 3 * 2 * np.pi / 1024, 200001)
+kL = np.max(12 * 1024 * np.abs(F(xiL, 1024) * dF(xiL, 1024))) / (1024 ** 2 * (1024 ** 2 - 1))
+report('Proposition 1 (incoherent constant)', abs(kM - 1.625) < 2e-3 and abs(kL - 1.62) < 2e-3, f'k_16 = {kM:.4f}, k_1024 = {kL:.4f}')
+
+# Theorem 3: swap converse -- the swapped scenario gives the identical covariance
 rng = np.random.default_rng(0)
 p, s2 = 1.0, 0.1
 a1, a2 = 1.1 * np.exp(0.7j), 0.4j
@@ -79,16 +86,16 @@ PB = P[np.ix_(order, order)]
 RB = A[:, order] @ PB @ A[:, order].conj().T + s2 * np.eye(M)
 pB = PB[0, 0].real; alphaB = PB[1:, 0] / pB; QB = (PB[1:, 1:] - pB * np.outer(alphaB, alphaB.conj())) / pB
 psd = np.linalg.eigvalsh((QB + QB.conj().T) / 2).min() > -1e-12
-report('Theorem 4 (swap converse)', np.linalg.norm(RA - RB) < 1e-12 and psd,
+report('Theorem 3 (swap converse)', np.linalg.norm(RA - RB) < 1e-12 and psd,
        f'||R_A - R_B|| = {np.linalg.norm(RA - RB):.1e}; swapped Q is PSD: {psd}; ratios after swap = {np.round(np.real(np.diag(PB))[1:] / pB, 3)}')
 
-# Theorem 5: lifted ESPRIT recovers the atoms exactly; legitimate = strongest atom
+# Theorem 4: lifted ESPRIT recovers the atoms exactly; legitimate = strongest atom
 errs = []
 for att in [coh(0.1, 0.9), dict(w=np.array([w0 + 0.3, w0 - 0.25]), alpha=np.array([0.6, 0.5j]), q=np.array([0.1, 0.0]))]:
     R = true_cov(M, w0, 10.0, att)
     _, info = ase(R, rbar=len(att['w']) + 1, return_all=True)
     errs.append(abs(info['w'][int(np.argmax(info['p']))] - w0))
-report('Theorem 5 (identifiability, exact recovery)', max(errs) < 1e-9, f'errors = {[f"{e:.1e}" for e in errs]} rad')
+report('Theorem 4 (identifiability, exact recovery)', max(errs) < 1e-9, f'errors = {[f"{e:.1e}" for e in errs]} rad')
 
 # Lemma 2: concentrated SML equals the minimized negative log-likelihood
 X = (rng.standard_normal((M, 400)) + 1j * rng.standard_normal((M, 400))) / np.sqrt(2)
@@ -101,7 +108,7 @@ Rm = A2 @ Pih @ A2.conj().T + s2h * np.eye(M)
 nll = np.linalg.slogdet(Rm)[1] + np.real(np.trace(np.linalg.solve(Rm, Rh)))
 report('Lemma 2 (concentrated SML)', abs(nll - (Vv + M)) < 1e-9, f'|NLL - (V + M)| = {abs(nll - (Vv + M)):.1e}')
 
-# Proposition 3: price of distrust independent of rho
+# Proposition 2: price of distrust independent of rho
 c0 = np.sqrt(crb_deg(M, 200, 10.0, 10.0, None))
 ratios = [np.sqrt(crb_deg(M, 200, 10.0, 10.0, coh(4.163 / M, 10 ** (db / 20)))) / c0 for db in (-40, -20, -3)]
 report('Proposition 2 (price of distrust)', max(ratios) - min(ratios) < 0.01 * min(ratios),

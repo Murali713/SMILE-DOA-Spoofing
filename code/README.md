@@ -30,10 +30,10 @@ The array model uses the centred steering vector `a(w) = exp(j w (m - (M-1)/2))`
 | File | Content |
 |---|---|
 | `il.py` | **SMILE**: `smile_estimate` (complete estimator), `smile_parts` (FB symmetrization, integrated-likelihood stages, coherent and uncorrelated absorbed fits), `smile_combine` (coherence test, Bayes factor, influence-function fusion, eq. (15)), `fusion_weight` (sandwich variances and covariance, eq. (14)) |
-| `core.py` | simulation, exact covariances, MUSIC/root-MUSIC/ESPRIT, MDL, FBSS, Tyler, SBL, IAA, lifted ESPRIT (`ase`, Theorem 5), CRB under attack |
+| `core.py` | simulation, exact covariances, MUSIC/root-MUSIC/ESPRIT, MDL, FBSS, Tyler, SBL, IAA, lifted ESPRIT (`ase`, Theorem 4), CRB under attack |
 | `baselines2.py` | recent coherent-source baselines: `fbss_pavel` (Pavel, Zhang & Sun, 2026, 1-D reduction), `ftmr_as` (Hoang & Lee, 2022, model-based FTMR stage), `structcov_as` (Pote & Rao, 2023) |
 | `anm.py` | gridless multiple-snapshot atomic-norm baseline (ANM-AS) |
-| `verify_theory.py` | numerical verification of Theorems 1, 2, 4, 5, Corollary 1, Propositions 1, 2, Lemmas 2, 3 and of the fusion statistics (eq. (14)) |
+| `verify_theory.py` | numerical verification of Theorems 1–4, Corollary 1, Propositions 1, 2, Lemmas 2, 3 and of the fusion statistics (eq. (14)) |
 | `exp.py`, `exp_anm.py`, `exp_new.py`, `exp2.py` | Monte Carlo runs of the baselines (results per job in `../results/*.npz`) |
 | `exp_smile.py`, `finalize_smile.py` | SMILE on the identical trials: per-trial parts in `../results/parts__*.pkl`, final estimates in `../results/smile__*.npz` |
 | `ablate2.py`, `lecam_bound.py` | ablation of SMILE; two-point lower bound for the adaptive attacker (Appendix E) |
