@@ -2,7 +2,7 @@
 
 Used by the paper's pipeline: steering vectors, simulation, exact covariances,
 MUSIC / root-MUSIC / ESPRIT, MDL, LS powers, FBSS, Tyler, SBL, IAA, the lifted
-over-parameterised ESPRIT (ase, Theorem 5), cyclic DML, stochastic MDL fit,
+over-parameterised ESPRIT (ase, Theorem 4), cyclic DML, stochastic MDL fit,
 and the Slepian--Bangs CRB under attack (crb_attack / crb_deg).
 Functions named case_*, sas and ase_ml are earlier design iterations of the
 proposed estimator; they are kept for transparency and are not used by the
