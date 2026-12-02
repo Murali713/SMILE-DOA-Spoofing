@@ -83,4 +83,4 @@ Trial counts per cell: 1000 for the main table and the power sweep, 300 for the 
 
 ## License
 
-To be chosen by the authors before release (for example MIT or BSD-3-Clause).
+MIT License; see `../LICENSE`.
