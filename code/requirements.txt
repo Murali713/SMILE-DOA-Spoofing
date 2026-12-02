@@ -1,0 +1,4 @@
+numpy>=2.0
+scipy>=1.12
+matplotlib>=3.8
+cvxpy>=1.5      # with the bundled SCS solver; used only by the ANM-AS and StructCov-AS baselines
