@@ -1,6 +1,6 @@
 # SMILE: Spoofer-Marginalized Integrated-Likelihood DOA Estimation Under Coherent Spoofing
 
-Code and per-trial results for the manuscript *"Integrate Out the Spoofer: Vulnerability Laws, Identifiability Limits, and Marginalized-Likelihood DOA Estimation Under Coherent Spoofing"* (Murali Krishna B, V V Satyanarayana S, Chella Ram G, Baboji K, Shaik Ahmadsaidulu, L P Ashok G), submitted to the IEEE Transactions on Signal Processing.
+Code and per-trial results for the manuscript *"Integrate Out the Spoofer: Vulnerability Laws, Identifiability Limits, and Marginalized-Likelihood DOA Estimation Under Coherent Spoofing"*.
 
 The repository contains the proposed estimator (SMILE), all twelve baselines, every Monte Carlo driver, the stored per-trial errors of all 13 methods, and the scripts that regenerate every figure, table and number of the manuscript.
 
@@ -51,4 +51,4 @@ print(theta_hat, info['P_attack'], info['gamma'])
 
 ## License
 
-All rights reserved by the authors until a license is chosen. The code may be used to review and verify the manuscript.
+MIT License; see [`LICENSE`](LICENSE).
