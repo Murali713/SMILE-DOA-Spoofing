@@ -2,7 +2,7 @@
 
 Code and per-trial results for the manuscript *"Integrate Out the Spoofer: Vulnerability Laws, Identifiability Limits, and Marginalized-Likelihood DOA Estimation Under Coherent Spoofing"*.
 
-The repository contains the proposed estimator (SMILE), all baselines, every Monte Carlo driver, the stored per-trial errors of all 13 methods, and the scripts that regenerate every figure, table and number of the manuscript.
+The repository contains the proposed estimator (SMILE), all baselines, every Monte Carlo driver, the stored per-trial errors of all methods, and the scripts that regenerate results.
 
 ## Layout
 
