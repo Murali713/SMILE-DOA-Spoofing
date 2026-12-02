@@ -7,7 +7,7 @@ import numpy as np
 from figstyle import *
 from paths import RES, FIGS
 def S(t): return np.load(f'{RES}/smile__{t}.npz')
-fig, ax = plt.subplots(1, 3, figsize=(W2, 2.5), layout='constrained')
+fig, ax = plt.subplots(1, 3, figsize=(W2, 2.4), layout='constrained')
 # ------------------------------------------------------------- (a) ROC
 a = ax[0]; neg = S('main__clean')['P_attack']
 cols = ['#e0480c', '#1f4fbf', '#5b21b6']
